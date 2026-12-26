@@ -101,6 +101,15 @@
     const link = (name, href, iconName, isActive) => `<a class="${isActive ? "active" : ""}" href="${href}"><span class="nav-ic">${icon(iconName)}</span>${name}</a>`;
     return `<nav class="ro-nav" aria-label="เมนูอ่านอย่างเดียว">${link("ภาพรวม", "index.html", "pie", active === "overview")}${link("รายการ", "records.html", "receipt", active === "records")}${link("รายงาน", "report.html", "file", active === "report")}</nav>`;
   }
+  function setSwitcher(fileName, extraClass = "") {
+    const sets = Array.isArray(data.related_sets) ? data.related_sets : [];
+    if (sets.length <= 1) return "";
+    const links = sets.map((set) => {
+      const active = set.slug === data.summary.event.slug;
+      return `<a class="${active ? "active" : ""}" href="${escapeHtml(set.url + fileName)}"${active ? ' aria-current="page"' : ""}>${escapeHtml(set.title)}</a>`;
+    }).join("");
+    return `<div class="set-switch ${extraClass}" role="navigation" aria-label="เลือกชุดข้อมูล"><span class="set-switch-label">${icon("file")}ชุดข้อมูล</span><div class="set-switch-links">${links}</div></div>`;
+  }
   function footerNote(extraClass = "") {
     return `<div class="rp-footer ${extraClass}"><div><b>บัญชีฌาปนกิจ · รายงานฉบับเผยแพร่อ่านอย่างเดียว</b>ข้อมูลทุกส่วนอ้างอิงจากชุดเผยแพร่เวอร์ชัน ${data.publication.version} · ${escapeHtml(formatThaiDateTime(data.publication.published_at))}<br>เอกสารนี้ไม่มีข้อมูลติดต่อหรือเอกสารสำคัญอื่นของครอบครัว</div><div class="pageno"><strong class="num">v${data.publication.version}</strong>เผยแพร่แล้ว</div></div>`;
   }
@@ -131,6 +140,7 @@
     document.getElementById("readApp").innerHTML = `
       <header class="ro-hero">
         <div class="ro-brandline"><div class="ro-brand">${brandMark()}บัญชีฌาปนกิจ</div>${readonlyPill()}</div>
+        ${setSwitcher("")}
         <div class="ro-kicker">${escapeHtml(event.name)}</div>
         <h1>สรุปค่าใช้จ่ายงานศพ</h1>
         <div class="ro-meta">${icon("calendar")}${escapeHtml(formatThaiDate(event.start_date))}–${escapeHtml(formatThaiDate(event.end_date))}${event.venue ? ` · ${escapeHtml(event.venue)}` : ""}</div>
@@ -208,6 +218,7 @@
     document.getElementById("readApp").innerHTML = `
       <header class="rr-top">
         <div class="rr-topline"><div class="ro-brand">${brandMark()}บัญชีฌาปนกิจ</div>${readonlyPill()}</div>
+        ${setSwitcher("records.html")}
         <div class="rr-heading"><a class="rr-back" href="index.html" aria-label="กลับภาพรวม">${icon("arrowLeft")}</a><div><h1>รายการค่าใช้จ่าย</h1><p>${summary.expense_count} รายการ · รวม ${formatSatang(summary.total_satang)} บาท</p></div></div>
       </header>
       <div class="rr-filters" role="group" aria-label="กรองตามหลักฐาน">
@@ -317,6 +328,7 @@
     const total = summary.total_satang;
     const toolbar = document.getElementById("reportToolbar");
     toolbar.innerHTML = `<div class="report-toolbar-in"><a class="rt-back" href="index.html">${icon("arrowLeft")}ภาพรวม</a><span class="rt-title">รายงานฉบับเผยแพร่ · เวอร์ชัน ${data.publication.version}</span><button class="rt-print" type="button" id="printReport">${icon("printer")}พิมพ์ / บันทึก PDF</button></div>`;
+    toolbar.insertAdjacentHTML("afterend", setSwitcher("report.html", "report-switch"));
     const categories = summary.categories.filter((category) => category.amount_satang > 0 || category.slug !== "other").slice().sort((a, b) => b.amount_satang - a.amount_satang);
     const activeCategories = categories.filter((category) => category.amount_satang > 0);
     const maxCategory = activeCategories.length ? activeCategories[0].amount_satang : 1;

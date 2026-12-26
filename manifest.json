@@ -1,10 +1,10 @@
 {
-  "app_version": "0.2.0",
-  "version": 1,
+  "app_version": "0.3.0",
+  "version": 2,
   "token": "zeq6DJfBq3d29ZP3gjmZmVyV",
-  "published_at": "2026-12-26T16:05:13Z",
+  "published_at": "2026-12-26T17:07:39Z",
   "expense_count": 51,
   "total_satang": 14434000,
   "attachment_count": 22,
-  "snapshot_sha256": "b31819b0eca2c2a146ce8ddb52a5c79e5716cf790469c290e8f24d869ce6e8ce"
+  "snapshot_sha256": "6ff513564fb53afe808f33dfaa607a43d036ecfa8d0db84b6ea4eb0c81d612a0"
 }

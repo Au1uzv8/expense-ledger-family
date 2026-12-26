@@ -44,6 +44,13 @@ img { display: block; max-width: 100%; }
 .ro-mark .ic { width: 17px; height: 17px; }
 .ro-readpill { display: inline-flex; align-items: center; gap: 5px; height: 25px; padding: 0 9px; border-radius: 99px; font-size: 10px; font-weight: 600; color: #eadcc6; background: rgba(255, 255, 255, .075); border: 1px solid rgba(255, 255, 255, .15); white-space: nowrap; }
 .ro-readpill .ic { width: 12px; height: 12px; }
+.set-switch { position: relative; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 13px; }
+.set-switch-label { display: inline-flex; align-items: center; gap: 4px; color: #cbb393; font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+.set-switch-label .ic { width: 12px; height: 12px; }
+.set-switch-links { display: flex; flex-wrap: wrap; gap: 5px; }
+.set-switch a { display: inline-flex; align-items: center; height: 25px; max-width: 185px; padding: 0 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid rgba(255, 255, 255, .14); border-radius: 99px; color: #ead8bc; background: rgba(255, 255, 255, .065); font-size: 9.5px; font-weight: 600; }
+.set-switch a.active { color: #24160b; background: #d7a657; border-color: #d7a657; }
+.set-switch.report-switch { max-width: 900px; margin: 12px auto 0; padding: 0 22px; }
 .ro-kicker { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; margin-top: 25px; color: #d6b580; font-size: 11px; font-weight: 600; }
 .ro-kicker::before { content: ""; width: 18px; height: 1px; background: #c9a46a; }
 .ro-hero h1 { position: relative; z-index: 1; margin: 6px 0 0; color: #fff8ea; font-size: 26px; line-height: 1.38; font-weight: 700; letter-spacing: -.015em; }
@@ -279,6 +286,7 @@ img { display: block; max-width: 100%; }
   .rt-title { display: none; }
   .rt-back { margin-right: auto; }
   .rt-print { height: 34px; padding: 0 11px; font-size: 10.5px; }
+  .set-switch.report-switch { padding: 0 14px; margin-top: 10px; }
   .report-paper { margin: 11px 9px 28px; padding: 23px 16px 20px; font-size: 10px; }
   .rp-head { gap: 10px; padding-bottom: 11px; }
   .rp-mark { width: 30px; height: 30px; border-radius: 8px; }
@@ -316,6 +324,7 @@ img { display: block; max-width: 100%; }
   @page { size: A4; margin: 12mm 12mm 12mm; }
   html, body.read-body, body.read-report { background: #fff !important; min-height: 0 !important; }
   .report-toolbar { display: none !important; }
+  .set-switch { display: none !important; }
   .report-paper { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; color: #2e1e12 !important; background: #fffdf8 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font-size: 10px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rp-break { break-before: page; margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
   .rp-table, .rp-detail-table { break-inside: auto; }
