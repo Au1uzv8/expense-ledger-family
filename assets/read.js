@@ -95,7 +95,7 @@
     return CATEGORY_SHORT[category.slug] || category.name;
   }
   function categoryColor(category) { return safeColor(category.color, "#c18a62"); }
-  function brandMark() { return `<span class="ro-mark">${icon("brand")}</span>`; }
+  function brandMark() { return `<span class="ro-avatar"><img src="assets/profile.png" alt="โปรไฟล์"></span>`; }
   function readonlyPill() { return `<span class="ro-readpill">${icon("eye")}อ่านอย่างเดียว</span>`; }
   function navBar(active) {
     const link = (name, href, iconName, isActive) => `<a class="${isActive ? "active" : ""}" href="${href}"><span class="nav-ic">${icon(iconName)}</span>${name}</a>`;
@@ -367,7 +367,7 @@
     }).join("");
 
     document.getElementById("reportPaper").innerHTML = `
-      <header class="rp-head"><div class="rp-brand"><span class="rp-mark">${icon("brand", "rp-ic")}</span><span><span class="rp-brand-name">บัญชีฌาปนกิจ</span><span class="rp-brand-sub">สมุดค่าใช้จ่ายกลางของครอบครัว</span></span></div><div class="rp-head-meta"><b>รายงานสรุปค่าใช้จ่าย · ฉบับเผยแพร่</b>เผยแพร่ล่าสุด ${escapeHtml(formatThaiDateTime(data.publication.published_at))}<br>ชุดข้อมูลเวอร์ชัน ${data.publication.version} · อ่านอย่างเดียว</div></header>
+      <header class="rp-head"><div class="rp-brand"><span class="rp-avatar"><img src="assets/profile.png" alt="โปรไฟล์"></span><span><span class="rp-brand-name">บัญชีฌาปนกิจ</span><span class="rp-brand-sub">สมุดค่าใช้จ่ายกลางของครอบครัว</span></span></div><div class="rp-head-meta"><b>รายงานสรุปค่าใช้จ่าย · ฉบับเผยแพร่</b>เผยแพร่ล่าสุด ${escapeHtml(formatThaiDateTime(data.publication.published_at))}<br>ชุดข้อมูลเวอร์ชัน ${data.publication.version} · อ่านอย่างเดียว</div></header>
       <div class="rp-title-row"><div><h1>สรุปค่าใช้จ่าย${escapeHtml(event.name)}</h1><p>${escapeHtml(formatThaiDate(event.start_date))}–${escapeHtml(formatThaiDate(event.end_date))}${event.venue ? ` · ${escapeHtml(event.venue)}` : ""} · ${summary.expense_count} รายการ</p></div><div class="rp-title-side"><div class="label">ค่าใช้จ่ายรวมทั้งสิ้น</div><div class="total num">${formatSatang(total)}<small>บาท</small></div></div></div>
       <section class="rp-summary-grid"><div class="rp-summary-copy"><small>ภาพรวมฉบับย่อ</small><strong>มีหลักฐาน/เอกสาร ${summary.evidence.document} รายการ<br>บันทึกจากคำบอกเล่า ${summary.evidence.verbal} รายการ</strong><em>ตัวเลขทุกส่วนคำนวณจากรายการชุดเดียวกัน</em></div><div><div class="rp-bar-top"><span>สัดส่วนตามประเภทค่าใช้จ่าย</span><b>100%</b></div><div class="rp-sharebar" aria-hidden="true">${bar}</div><div class="rp-bar-key">${key}</div></div></section>
       <section class="rp-section"><div class="rp-section-title"><h2>สรุปแยกตามประเภทค่าใช้จ่าย</h2><span>เรียงจากยอดมากไปน้อย</span></div><table class="rp-table"><thead><tr><th style="width:31%">ประเภท</th><th class="right" style="width:18%">จำนวนเงิน (บาท)</th><th class="right" style="width:12%">สัดส่วน</th><th style="width:39%">เทียบสัดส่วน</th></tr></thead><tbody>${categoryRows}<tr class="total-row"><td>รวมทั้งสิ้น</td><td class="right num">${formatSatang(total)}</td><td class="right num">100.0%</td><td></td></tr></tbody></table></section>
